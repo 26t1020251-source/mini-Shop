@@ -53,6 +53,11 @@ baitapframework/
 2. Mở trực tiếp file `index.html` bằng trình duyệt (hoặc mở bằng **Live Server** trong VS Code).
 3. Không cần cài đặt `node_modules` hay bước build.
 
+## link web
+https://26t1020251-source.github.io/mini-Shop/
+
+## link github
+https://github.com/26t1020251-source/mini-Shop
 ## Cách deploy miễn phí
 
 - **GitHub Pages:** Đưa dự án lên repository **public** trên GitHub → vào **Settings → Pages** → chọn nhánh `main` và thư mục `/ (root)` → **Save**.
