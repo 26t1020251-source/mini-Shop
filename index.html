@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINI SHOP — Cửa hàng trực tuyến</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23EE4D2D'/%3E%3Cpath d='M12 13V11a6 6 0 0 1 12 0v2h3a1 1 0 0 1 1 1l-1 14a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2L8 14a1 1 0 0 1 1-1h3zm2 0h8v-2a4 4 0 0 0-8 0v2z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#EE4D2D',
+              hover: '#D73E1F',
+            },
+            canvas: '#F5F5F5',
+            ink: '#333333',
+            muted: '#666666',
+          },
+          fontFamily: {
+            sans: ['Arial', 'Helvetica', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 w-full bg-brand text-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3 sm:py-4">
+      <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-3 md:gap-8">
+        <!-- Logo -->
+        <a href="#trang-chu" class="inline-flex items-center gap-2.5 text-white shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">
+          <i class="fas fa-shopping-bag text-2xl sm:text-[28px]" aria-hidden="true"></i>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight whitespace-nowrap">MINI SHOP</h1>
+        </a>
+
+        <!-- Search Form -->
+        <form id="search-form" action="#" method="GET" role="search" class="order-3 md:order-2 w-full md:flex-1 flex items-center bg-white rounded-md p-1 pl-3 sm:pl-4">
+          <label for="search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input
+            id="search-input"
+            type="text"
+            name="q"
+            placeholder="Tìm kiếm sản phẩm..."
+            class="search-input flex-1 min-w-0 bg-transparent border-0 py-2 pr-2 text-sm sm:text-base text-ink placeholder:text-muted/75"
+          >
+          <button
+            type="submit"
+            class="btn-primary-shop inline-flex items-center justify-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded text-sm sm:text-base font-medium whitespace-nowrap shrink-0"
+          >
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Tìm kiếm</span>
+          </button>
+        </form>
+
+        <!-- Cart Button -->
+        <button
+          id="cart-button"
+          type="button"
+          aria-label="Xem giỏ hàng"
+          class="order-2 md:order-3 relative inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-md text-white hover:bg-brand-hover transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <i class="fas fa-shopping-cart text-xl sm:text-2xl" aria-hidden="true"></i>
+          <span
+            id="cart-badge"
+            class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-white text-brand text-[11px] font-bold flex items-center justify-center"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="trang-chu" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+    <!-- Promo Banner -->
+    <section class="mt-6 rounded-xl overflow-hidden bg-brand flex flex-col md:flex-row">
+      <div class="flex-[1.2] flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12 text-white">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-5 sm:mb-6">
+          SALE LỚN - GIẢM ĐẾN 50%
+        </h2>
+        <a
+          href="#san-pham"
+          class="inline-flex items-center justify-center w-fit px-7 py-3 bg-white text-ink font-semibold text-sm sm:text-[15px] rounded-lg hover:bg-canvas transition-colors"
+        >
+          Mua ngay
+        </a>
+      </div>
+      <div class="flex-1 min-h-[200px] sm:min-h-[240px] md:min-h-0 flex">
+        <img
+          src="assets/images/NZGG2-website.webp"
+          alt="Khuyến mãi giảm đến 50%"
+          class="w-full h-full object-cover"
+        >
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="danh-muc" class="mt-9">
+      <h3 class="text-lg sm:text-xl font-bold text-ink mb-4 sm:mb-5">Danh mục sản phẩm</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+        <a href="#san-pham" class="shop-card-shadow flex flex-col items-center justify-center gap-3 py-5 sm:py-6 px-4 bg-white rounded-[10px] text-ink text-sm sm:text-[15px] font-medium no-underline hover:text-brand">
+          <div class="w-11 h-11 rounded-[10px] bg-canvas text-brand flex items-center justify-center text-xl">
+            <i class="fas fa-tshirt" aria-hidden="true"></i>
+          </div>
+          <span>Thời trang</span>
+        </a>
+        <a href="#san-pham" class="shop-card-shadow flex flex-col items-center justify-center gap-3 py-5 sm:py-6 px-4 bg-white rounded-[10px] text-ink text-sm sm:text-[15px] font-medium no-underline hover:text-brand">
+          <div class="w-11 h-11 rounded-[10px] bg-canvas text-brand flex items-center justify-center text-xl">
+            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+          </div>
+          <span>Điện thoại</span>
+        </a>
+        <a href="#san-pham" class="shop-card-shadow flex flex-col items-center justify-center gap-3 py-5 sm:py-6 px-4 bg-white rounded-[10px] text-ink text-sm sm:text-[15px] font-medium no-underline hover:text-brand">
+          <div class="w-11 h-11 rounded-[10px] bg-canvas text-brand flex items-center justify-center text-xl">
+            <i class="fas fa-spa" aria-hidden="true"></i>
+          </div>
+          <span>Mỹ phẩm</span>
+        </a>
+        <a href="#san-pham" class="shop-card-shadow flex flex-col items-center justify-center gap-3 py-5 sm:py-6 px-4 bg-white rounded-[10px] text-ink text-sm sm:text-[15px] font-medium no-underline hover:text-brand">
+          <div class="w-11 h-11 rounded-[10px] bg-canvas text-brand flex items-center justify-center text-xl">
+            <i class="fas fa-blender" aria-hidden="true"></i>
+          </div>
+          <span>Đồ gia dụng</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="san-pham" class="mt-9">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5">
+        <h3 class="text-lg sm:text-xl font-bold text-ink">Sản phẩm nổi bật</h3>
+        <button
+          id="reset-search"
+          type="button"
+          hidden
+          class="text-sm font-medium text-brand hover:underline"
+        >
+          Hiển thị tất cả sản phẩm
+        </button>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <article class="product-card shop-card-shadow flex flex-col bg-white rounded-[10px] overflow-hidden" data-name="giày thể thao sneaker trắng">
+          <div class="product-image-wrap relative w-full aspect-[4/3] sm:aspect-square lg:h-[230px] bg-canvas overflow-hidden">
+            <span class="absolute top-3.5 right-3.5 z-10 bg-brand text-white text-xs font-bold px-2 py-1 rounded">-30%</span>
+            <img src="assets/images/vn-11134207-7ras8-mdhiw30721f06d.jpg" alt="Giày Thể Thao Sneaker Trắng" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between">
+            <h4 class="text-[15px] font-semibold text-ink mb-2.5 leading-snug">Giày Thể Thao Sneaker Trắng</h4>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-brand text-base font-bold">490.000đ</span>
+              <span class="text-muted text-[13px] line-through">700.000đ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card shop-card-shadow flex flex-col bg-white rounded-[10px] overflow-hidden" data-name="tai nghe bluetooth không dây">
+          <div class="product-image-wrap relative w-full aspect-[4/3] sm:aspect-square lg:h-[230px] bg-canvas overflow-hidden">
+            <span class="absolute top-3.5 right-3.5 z-10 bg-brand text-white text-xs font-bold px-2 py-1 rounded">-25%</span>
+            <img src="assets/images/tai-nghe-bluetooth.jpg" alt="Tai Nghe Bluetooth Không Dây" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between">
+            <h4 class="text-[15px] font-semibold text-ink mb-2.5 leading-snug">Tai Nghe Bluetooth Không Dây</h4>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-brand text-base font-bold">590.000đ</span>
+              <span class="text-muted text-[13px] line-through">790.000đ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card shop-card-shadow flex flex-col bg-white rounded-[10px] overflow-hidden" data-name="balo laptop thời trang">
+          <div class="product-image-wrap relative w-full aspect-[4/3] sm:aspect-square lg:h-[230px] bg-canvas overflow-hidden">
+            <span class="absolute top-3.5 right-3.5 z-10 bg-brand text-white text-xs font-bold px-2 py-1 rounded">-40%</span>
+            <img src="assets/images/cn-11134207-820l4-mgrtc394g8p759.jpg" alt="Balo Laptop Thời Trang" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between">
+            <h4 class="text-[15px] font-semibold text-ink mb-2.5 leading-snug">Balo Laptop Thời Trang</h4>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-brand text-base font-bold">360.000đ</span>
+              <span class="text-muted text-[13px] line-through">600.000đ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card shop-card-shadow flex flex-col bg-white rounded-[10px] overflow-hidden" data-name="đồng hồ đeo tay dây da">
+          <div class="product-image-wrap relative w-full aspect-[4/3] sm:aspect-square lg:h-[230px] bg-canvas overflow-hidden">
+            <span class="absolute top-3.5 right-3.5 z-10 bg-brand text-white text-xs font-bold px-2 py-1 rounded">-50%</span>
+            <img src="assets/images/LTP-E164L-4A.jpg" alt="Đồng Hồ Đeo Tay Dây Da" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between">
+            <h4 class="text-[15px] font-semibold text-ink mb-2.5 leading-snug">Đồng Hồ Đeo Tay Dây Da</h4>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-brand text-base font-bold">650.000đ</span>
+              <span class="text-muted text-[13px] line-through">1.300.000đ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p id="empty-search" hidden class="mt-4 rounded-[10px] bg-white p-6 text-center text-sm sm:text-base text-muted">
+        Không tìm thấy sản phẩm phù hợp với từ khóa của bạn.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 bg-white border-t border-canvas pt-10 text-muted text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 pb-8 border-b border-canvas">
+        <div>
+          <h4 class="text-ink text-base font-bold mb-3.5">Về chúng tôi</h4>
+          <p class="leading-relaxed">
+            MINI SHOP là dự án website thương mại điện tử mẫu giúp người mới học thiết kế và lập trình giao diện web hiện đại.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-ink text-base font-bold mb-3.5">Liên hệ</h4>
+          <p class="leading-relaxed mb-1.5">Email: hotro@minishop-edu.vn</p>
+          <p class="leading-relaxed mb-1.5">Điện thoại: 1900 1234</p>
+          <p class="leading-relaxed">Địa chỉ: TP. Huế, Việt Nam</p>
+        </div>
+        <div>
+          <h4 class="text-ink text-base font-bold mb-3.5">Chính sách mua hàng</h4>
+          <ul class="space-y-2">
+            <li><a href="#trang-chu" class="hover:text-brand transition-colors">Chính sách đổi trả trong 7 ngày</a></li>
+            <li><a href="#trang-chu" class="hover:text-brand transition-colors">Chính sách giao hàng toàn quốc</a></li>
+            <li><a href="#trang-chu" class="hover:text-brand transition-colors">Chính sách bảo mật thông tin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="py-5 text-[13px] text-ink">
+        <p>&copy; 2026 MINI SHOP - Dự án giáo dục, không phải website chính thức của Shopee.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" hidden role="status" class="toast-notice rounded-lg bg-ink text-white px-4 py-3 text-sm font-medium"></div>
+
+  <script>
+    (function () {
+      var searchForm = document.getElementById('search-form');
+      var searchInput = document.getElementById('search-input');
+      var resetBtn = document.getElementById('reset-search');
+      var emptyMsg = document.getElementById('empty-search');
+      var cards = document.querySelectorAll('.product-card');
+      var cartBtn = document.getElementById('cart-button');
+      var toast = document.getElementById('toast');
+      var toastTimer;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.setAttribute('hidden', '');
+        }, 2500);
+      }
+
+      function filterProducts(keyword) {
+        var q = keyword.trim().toLowerCase();
+        var visibleCount = 0;
+
+        for (var i = 0; i < cards.length; i++) {
+          var name = (cards[i].getAttribute('data-name') || '').toLowerCase();
+          var matched = q === '' || name.indexOf(q) !== -1;
+          if (matched) {
+            cards[i].removeAttribute('hidden');
+            visibleCount++;
+          } else {
+            cards[i].setAttribute('hidden', '');
+          }
+        }
+
+        if (resetBtn) {
+          if (q !== '') resetBtn.removeAttribute('hidden');
+          else resetBtn.setAttribute('hidden', '');
+        }
+
+        if (emptyMsg) {
+          if (visibleCount === 0) emptyMsg.removeAttribute('hidden');
+          else emptyMsg.setAttribute('hidden', '');
+        }
+      }
+
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          filterProducts(searchInput.value);
+          var section = document.getElementById('san-pham');
+          if (section) section.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        searchInput.addEventListener('input', function () {
+          filterProducts(searchInput.value);
+        });
+      }
+
+      if (resetBtn && searchInput) {
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          filterProducts('');
+        });
+      }
+
+      if (cartBtn) {
+        cartBtn.addEventListener('click', function () {
+          showToast('Giỏ hàng hiện đang trống (giao diện minh họa).');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
